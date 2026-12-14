@@ -2,7 +2,7 @@
 
 We have organized the AI prompts used during the project by student. Each section includes the request, the information provided and the checks carried out on the result.
 
-## 1. Mahij — 01_data_preparation
+## 1. Mahij Gosai — 01_data_preparation
 
 ### Prompt — Governance correction
 
