@@ -72,7 +72,7 @@ The following prompts cover the main stages of my data-preparation module. They 
 
 **AI response:** I compared the saved audit and split reports with the current source and tests. The main inconsistency is that `src/split_data.py` now specifies an approximately **70/15/15** split using **72 bus features** and seed **2026**, whereas `experiment_results/team_split.md` still describes an **80/20** split grouped by all 224 inputs. I recommended selecting one final protocol and rerunning the matching checks before reporting comparable model results. The source also does not fully establish feature timing or independence between related simulations. The current three-way script was reviewed, not executed in this check.
 
-## 2. Soukaina BAHAMI ? Preprocessing and Baseline Models
+## 2. Soukaina BAHAMI - Preprocessing and Baseline Models
 
 **Requests (summarised, not verbatim quotes):** Review the evaluation code, improve it and explain how to run and understand it. Check preprocessing, DummyClassifier and Logistic Regression, then update the baseline summary with verified results.
 

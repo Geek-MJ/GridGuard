@@ -32,22 +32,20 @@ The final data split uses approximately 80% of the records for training and 20% 
 
 ## 2. Soukaina BAHAMI — Preprocessing and Model Evaluation
 
-Soukaina's assigned work covers preprocessing, DummyClassifier and Logistic Regression baselines, and initial evaluation metrics. Her evaluation work also covers comparisons between classifiers, threshold analysis and classification errors.
+Soukaina's assigned work covers the preprocessing pipeline, DummyClassifier and Logistic Regression baselines, initial metrics and confusion matrices.
 
-The repository includes an evaluation script with preprocessing for Logistic Regression and comparisons involving DummyClassifier, Decision Tree, Random Forest and Gradient Boosting. The evaluation reports include precision, recall, F1-score, confusion matrices and error analysis. The saved results include experiments carried out with an earlier dataset split.
+The official baseline check uses the fixed 16,018-row training CSV with five grouped cross-validation folds. Logistic Regression fits StandardScaler inside each training fold. Both baselines now have complete OOF metrics and matrices recorded; the 3,982-row test CSV is checked for split integrity but is not used for baseline inference.
+
+Implementation and verification were carried out with AI assistance through requests relayed by a teammate. The saved run records assistant execution, not personal execution by Soukaina. Soukaina should confirm the personal and shared contributions before submission. This section does not claim ownership of the advanced models or Yutong's final evaluation.
 
 **Files linked to this work:**
-- `src/evaluate.py`
-- `experiment_results/EVALUATION_RESULTS_SOUKAINA.md`
-- `experiment_results/evaluation_anais/evaluation_report.md`
-- `experiment_results/evaluation_anais/validation_model_comparison.csv`
-- `experiment_results/evaluation_anais/validation_threshold_comparison.csv`
-- `experiment_results/evaluation_anais/test_predictions.csv`
-- `experiment_results/evaluation_anais/test_errors.csv`
+- [Official baseline command](../src/baseline_official.py), reusing `src/compare_official.py` and `src/team_split.py`.
+- [Recorded official OOF results](../experiment_results/soukaina_official_baselines.json).
+- [Baseline summary](../experiment_results/EVALUATION_RESULTS_SOUKAINA.md).
+- [Preprocessing and OOF checks](../tests/test_baseline_official.py).
+- [Historical validation evidence](../experiment_results/soukaina_baseline_validation.json), kept separate from the official results.
 
-**Report section:** Preprocessing, baseline comparisons, evaluation metrics, threshold decisions and error analysis.
-
-*The evaluation files include work linked to Anais's experiments, so the two contributors should confirm which parts of the shared evaluation they prepared.*
+**Report section:** Training-only preprocessing, baseline comparison, initial metrics, confusion matrices and limitations. The historical evaluator and shared work remain in the repository; their results use different protocols.
 
 ## 3. Anais KAMTCHOUANG NONO — Advanced Models
 

@@ -16,7 +16,7 @@ This file records errors we found while using AI assistance, how we corrected th
 
 **Limitations:** Different records may still describe related simulation conditions. The source documents also do not fully establish when every feature is measured.
 
-## 2. Soukaina BAHAMI ? Fragile Input Integrity Check
+## 2. Soukaina BAHAMI - Fragile Input Integrity Check
 
 **Original workflow flaw:** The earlier AI-assisted evaluation checked processed CSV features against source-manifest pandas hashes using exact equality. After CSV serialization/parsing, numerically equivalent inputs could have different hashes, blocking the baselines before training.
 
