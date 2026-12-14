@@ -43,8 +43,7 @@ report/       Reserved for final Moodle PDF: Report_Group_XX.pdf
 
 ## Report and experimental outputs
 
-The professor's required submission report is `report/Report_Group_XX.pdf` (upload pending). The `experiment_results/` directory stores supporting metrics, experimental logs, intermediate analyses and reproducibility evidence used by the notebooks and Python scripts; it is **not** a second final report. All active script and notebook paths should use `experiment_results/`.
+The professor's required submission report is `report/Report_Group_03.pdf` (upload pending). The `experiment_results/` directory stores supporting metrics, experimental logs, intermediate analyses and reproducibility evidence used by the notebooks and Python scripts; it is **not** a second final report. All active script and notebook paths should use `experiment_results/`.
 
 The official five-model benchmark is reproduced with `python -m src.compare_official`; its saved evidence is `experiment_results/official_model_comparison.md` and `.json`. The advanced-model development notebook was updated to `notebooks/task31.ipynb` on 27 November. It studies Random Forest, Gradient Boosting, soft voting and TabNet using a separate grouped internal validation protocol; those scores should not be combined with the official benchmark table without rerunning under the same folds.
 
-Before the Moodle ZIP is uploaded, replace `XX` with the assigned group number and check each teammate's governance entries.
