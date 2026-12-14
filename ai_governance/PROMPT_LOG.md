@@ -72,19 +72,17 @@ The following prompts cover the main stages of my data-preparation module. They 
 
 **AI response:** I compared the saved audit and split reports with the current source and tests. The main inconsistency is that `src/split_data.py` now specifies an approximately **70/15/15** split using **72 bus features** and seed **2026**, whereas `experiment_results/team_split.md` still describes an **80/20** split grouped by all 224 inputs. I recommended selecting one final protocol and rerunning the matching checks before reporting comparable model results. The source also does not fully establish feature timing or independence between related simulations. The current three-way script was reviewed, not executed in this check.
 
-## 2. Soukaina BAHAMI — Preprocessing and Baseline Models
+## 2. Soukaina BAHAMI ? Preprocessing and Baseline Models
 
-**Prompt:**  
-[Add a prompt used for this part of the project.]
+**Requests (summarised, not verbatim quotes):** Review the evaluation code, improve it and explain how to run and understand it. Check preprocessing, DummyClassifier and Logistic Regression, then update the baseline summary with verified results.
 
-**Task and dataset:**  
-[State the real task, input schema and target variable.]
+**Task and dataset:** Classify 20,000 simulated PowerGraph IEEE-24 records using 224 numerical inputs and target `blackout` (1 = unmet demand, 0 = no unmet demand).
 
-**Constraints:**  
-[Describe any instructions on training-only preprocessing, class balance, test-set isolation, and model requirements that were actually given.]
+**Constraints:** Keep the target out of predictors. Fit scaling only on training rows inside each CV fold. Separate the official 16,018/3,982 train/test protocol from the older three-way experiment; do not compare their scores directly.
 
-**Response and checks:**  
-[Describe the response used, the checks performed and the related files.]
+**Response and checks:** AI assistance produced evaluation code, explanations and a baseline summary. Earlier assistant-run checks used the historical three-way split and a different library environment; their provenance remains in `experiment_results/soukaina_baseline_validation.json`. The completion work adds official training-only grouped-CV baseline evidence and checks that scaling cannot see held-out rows. See `src/baseline_official.py` and `experiment_results/soukaina_official_baselines.json`.
+
+**Attribution:** These requests were relayed through a teammate in the project assistance conversation. The recorded executions were performed by the assistant, not evidence that Soukaina personally ran them. Soukaina should confirm her individual and shared contributions before submission.
 
 ## 3. Anais KAMTCHOUANG NONO — Advanced Model Development
 
