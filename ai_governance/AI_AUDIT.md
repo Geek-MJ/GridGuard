@@ -2,7 +2,7 @@
 
 This file records errors we found while using AI assistance, how we corrected them and the files we checked afterwards. Each member has a section for an example from their own part of the project.
 
-## 1. Mahij Khantigiri GOSAI — Input Duplication Across Data Partitions
+## 1. Mahij — 01_data_preparation: Input Duplication Across Data Partitions
 
 **Initial problem:** The earlier approach used a conventional row-wise stratified train/test split. Stratification preserved the target-class distribution but did not keep identical input records together.
 
@@ -12,7 +12,7 @@ This file records errors we found while using AI assistance, how we corrected th
 
 **Correction:** I grouped identical complete input vectors before splitting, then divided the groups using stratification on `blackout`. All 20,000 records were retained and assigned to training or testing. I did not create a separate validation file.
 
-**Result:** `train.csv` contains **16,018** records and `test.csv` contains **3,982**. The checks found **no identical complete feature vectors across the two files**. The code and results are in `src/split_data.py`, `tests/test_team_split.py`, `notebooks/01_data_audit_executed.ipynb` and `experiment_results/team_split.md`.
+**Result:** `train.csv` contains **16,018** records and `test.csv` contains **3,982**. The checks found **no identical complete feature vectors across the two files**. The final code and results are in `src/team_split.py`, `tests/test_team_split.py`, `notebooks/01_data_audit_executed.ipynb` and `experiment_results/team_split.md`. The older `src/split_data.py` implements the historical 70/15/15 protocol, not the final split.
 
 **Limitations:** Different records may still describe related simulation conditions. The source documents also do not fully establish when every feature is measured.
 
