@@ -7,12 +7,12 @@ This document summarizes the four parts of the project and the corresponding not
 
 | Member | Project responsibility |
 | --- | --- |
-| Mahij | `01_data_preparation`: Data collection and verification, exploratory analysis, cleaning and splitting |
+| Mahij Gosai | `01_data_preparation`: Data collection and verification, exploratory analysis, cleaning and splitting |
 | Soukaina BAHAMI | Data preprocessing, baseline models and model evaluation |
 | Anais KAMTCHOUANG NONO | Advanced models, hyperparameter tuning and feature analysis |
 | Yutong CAO | Evaluation, comparison of results, threshold analysis and interpretation |
 
-## 1. Mahij — 01_data_preparation
+## 1. Mahij Gosai — 01_data_preparation
 
 My part focused on preparing the dataset for the classification experiments.
 
