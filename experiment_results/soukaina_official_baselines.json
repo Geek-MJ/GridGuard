@@ -1,0 +1,326 @@
+{
+  "generated_at_utc": "2026-12-14T17:50:13.447897+00:00",
+  "provenance": "Assistant-run verification; not evidence of personal execution by a student.",
+  "scope": "Official training-only out-of-fold baseline evaluation; no test-set predictions.",
+  "reproduction_command": "python -m src.baseline_official",
+  "split_verification": {
+    "seed": 42,
+    "method": "stratified 80/20 split of distinct complete 224-feature input groups",
+    "train_rows": 16018,
+    "test_rows": 3982,
+    "train_blackout_1": 3240,
+    "test_blackout_1": 792,
+    "exact_input_overlap": 0,
+    "reproduces_saved_csvs": true
+  },
+  "features": 224,
+  "cv": {
+    "method": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "groups": "Identical complete 224-feature inputs, target excluded."
+  },
+  "preprocessing": "StandardScaler is fitted inside each Logistic Regression training fold.",
+  "prediction_rule": "Estimator.predict; default Logistic Regression decision boundary (0.5). No threshold tuning.",
+  "parameters": {
+    "Dummy majority": {
+      "strategy": "prior"
+    },
+    "Logistic regression": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "data_sha256": {
+    "train.csv": "58c5721955287c6c8cbba925ab15e7c2db162f19e5bc0ccc8528127794053307",
+    "test.csv": "7407c4c72e4969ae7554d031b02a5c117b50fec861b47eaef575270e2fa8c8c9"
+  },
+  "code_sha256": {
+    "baseline_official.py": "3723e9177bdc0e9f1b302a351ed8718808b61905a331d15190b04b81d56d2ffd",
+    "compare_official.py": "f2667b9b407311be514c1ee3c33951f94810c5c85014ac6f18ba4371da87e6f7",
+    "team_split.py": "34f96929f83089cd65722ce70b5d538131b3c71a21a260869e1baa7a1e63c009"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.0"
+  },
+  "candidates": [
+    {
+      "model": "Dummy majority",
+      "accuracy": 0.7977275564989387,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": 0.49995304429488185,
+      "average_precision": 0.20225729200716608,
+      "confusion_matrix": [
+        [
+          12778,
+          0
+        ],
+        [
+          3240,
+          0
+        ]
+      ],
+      "mean_fold_f1": 0.0,
+      "std_fold_f1": 0.0,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 12814,
+          "validation_rows": 3204,
+          "accuracy": 0.797752808988764,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.20224719101123595,
+          "confusion_matrix": [
+            [
+              2556,
+              0
+            ],
+            [
+              648,
+              0
+            ]
+          ]
+        },
+        {
+          "fold": 2,
+          "train_rows": 12814,
+          "validation_rows": 3204,
+          "accuracy": 0.797752808988764,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.20224719101123595,
+          "confusion_matrix": [
+            [
+              2556,
+              0
+            ],
+            [
+              648,
+              0
+            ]
+          ]
+        },
+        {
+          "fold": 3,
+          "train_rows": 12814,
+          "validation_rows": 3204,
+          "accuracy": 0.797752808988764,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.20224719101123595,
+          "confusion_matrix": [
+            [
+              2556,
+              0
+            ],
+            [
+              648,
+              0
+            ]
+          ]
+        },
+        {
+          "fold": 4,
+          "train_rows": 12815,
+          "validation_rows": 3203,
+          "accuracy": 0.7976896659381829,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.20231033406181706,
+          "confusion_matrix": [
+            [
+              2555,
+              0
+            ],
+            [
+              648,
+              0
+            ]
+          ]
+        },
+        {
+          "fold": 5,
+          "train_rows": 12815,
+          "validation_rows": 3203,
+          "accuracy": 0.7976896659381829,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "roc_auc": 0.5,
+          "average_precision": 0.20231033406181706,
+          "confusion_matrix": [
+            [
+              2555,
+              0
+            ],
+            [
+              648,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Logistic regression",
+      "accuracy": 0.9744662254963167,
+      "precision": 0.9515151515151515,
+      "recall": 0.9206790123456791,
+      "f1": 0.935843137254902,
+      "roc_auc": 0.9907282047268743,
+      "average_precision": 0.9757210634571316,
+      "confusion_matrix": [
+        [
+          12626,
+          152
+        ],
+        [
+          257,
+          2983
+        ]
+      ],
+      "mean_fold_f1": 0.9358544282408696,
+      "std_fold_f1": 0.009928095478095212,
+      "folds": [
+        {
+          "fold": 1,
+          "train_rows": 12814,
+          "validation_rows": 3204,
+          "accuracy": 0.9781523096129837,
+          "precision": 0.9646302250803859,
+          "recall": 0.9259259259259259,
+          "f1": 0.9448818897637795,
+          "roc_auc": 0.9909586980042118,
+          "average_precision": 0.9768701163617692,
+          "confusion_matrix": [
+            [
+              2534,
+              22
+            ],
+            [
+              48,
+              600
+            ]
+          ]
+        },
+        {
+          "fold": 2,
+          "train_rows": 12814,
+          "validation_rows": 3204,
+          "accuracy": 0.9715980024968789,
+          "precision": 0.9484702093397746,
+          "recall": 0.9089506172839507,
+          "f1": 0.9282899921197794,
+          "roc_auc": 0.9909991499062965,
+          "average_precision": 0.9770522001926211,
+          "confusion_matrix": [
+            [
+              2524,
+              32
+            ],
+            [
+              59,
+              589
+            ]
+          ]
+        },
+        {
+          "fold": 3,
+          "train_rows": 12814,
+          "validation_rows": 3204,
+          "accuracy": 0.9700374531835206,
+          "precision": 0.9339622641509434,
+          "recall": 0.9166666666666666,
+          "f1": 0.9252336448598131,
+          "roc_auc": 0.9899516267702235,
+          "average_precision": 0.9703305134952113,
+          "confusion_matrix": [
+            [
+              2514,
+              42
+            ],
+            [
+              54,
+              594
+            ]
+          ]
+        },
+        {
+          "fold": 4,
+          "train_rows": 12815,
+          "validation_rows": 3203,
+          "accuracy": 0.973462379019669,
+          "precision": 0.94896331738437,
+          "recall": 0.9182098765432098,
+          "f1": 0.9333333333333333,
+          "roc_auc": 0.9883603923558262,
+          "average_precision": 0.9728685449044482,
+          "confusion_matrix": [
+            [
+              2523,
+              32
+            ],
+            [
+              53,
+              595
+            ]
+          ]
+        },
+        {
+          "fold": 5,
+          "train_rows": 12815,
+          "validation_rows": 3203,
+          "accuracy": 0.9790821105213862,
+          "precision": 0.9618441971383148,
+          "recall": 0.933641975308642,
+          "f1": 0.9475332811276429,
+          "roc_auc": 0.9938030006523157,
+          "average_precision": 0.9826084815077948,
+          "confusion_matrix": [
+            [
+              2531,
+              24
+            ],
+            [
+              43,
+              605
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Internal retrospective simulated-data evaluation, not external grid validation.",
+    "Exact-input groups do not establish independence of all related bus configurations.",
+    "These are pooled out-of-fold training metrics, not final test scores."
+  ]
+}
