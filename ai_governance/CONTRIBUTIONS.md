@@ -7,12 +7,12 @@ This document summarizes the four parts of the project and the corresponding not
 
 | Member | Project responsibility |
 | --- | --- |
-| Mahij Khantigiri GOSAI | Data collection and verification, exploratory analysis, cleaning and splitting |
+| Mahij | `01_data_preparation`: Data collection and verification, exploratory analysis, cleaning and splitting |
 | Soukaina BAHAMI | Data preprocessing, baseline models and model evaluation |
 | Anais KAMTCHOUANG NONO | Advanced models, hyperparameter tuning and feature analysis |
 | Yutong CAO | Evaluation, comparison of results, threshold analysis and interpretation |
 
-## 1. Mahij Khantigiri GOSAI — Data Preparation
+## 1. Mahij — 01_data_preparation
 
 My part focused on preparing the dataset for the classification experiments.
 
@@ -22,7 +22,7 @@ The final data split uses approximately 80% of the records for training and 20% 
 
 **Files:**
 - `notebooks/01_data_audit_executed.ipynb`
-- `src/audit.py`, `src/clean_data.py`, `src/split_data.py`
+- `src/audit.py`, `src/clean_data.py`, `src/team_split.py` (final 80/20 split); `src/split_data.py` (historical 70/15/15 split)
 - `tests/test_clean_data.py`, `tests/test_splits.py`, `tests/test_team_split.py`
 - `data/processed/train.csv`, `data/processed/test.csv`
 - `figures/01_target_by_extract.png` to `figures/05_feature_correlations.png`
