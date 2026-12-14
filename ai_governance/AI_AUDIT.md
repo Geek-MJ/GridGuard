@@ -15,16 +15,36 @@ This file records errors we found while using AI assistance, how we corrected th
 **Result:** `train.csv` contains **16,018** records and `test.csv` contains **3,982**. The checks found **no identical complete feature vectors across the two files**. The final code and results are in `src/team_split.py`, `tests/test_team_split.py`, `notebooks/01_data_audit_executed.ipynb` and `experiment_results/team_split.md`. The older `src/split_data.py` implements the historical 70/15/15 protocol, not the final split.
 
 **Limitations:** Different records may still describe related simulation conditions. The source documents also do not fully establish when every feature is measured.
+## 2. Soukaina BAHAMI — Model Evaluation Audit (04_evaluation)
 
-## 2. Soukaina BAHAMI - Fragile Input Integrity Check
+**Original AI-output flaw:**
 
-**Original workflow flaw:** The earlier AI-assisted evaluation checked processed CSV features against source-manifest pandas hashes using exact equality. After CSV serialization/parsing, numerically equivalent inputs could have different hashes, blocking the baselines before training.
+The earlier AI-assisted evaluation pipeline used exact feature hash comparisons to verify the dataset. However, saving and reading numerical values in CSV format caused differences in the hashes, even when the values were numerically equivalent.
 
-**Detection and impact:** An assistant-run check of the earlier evaluator raised `ValueError: Feature hashes do not match the manifest.` All 20,000 processed-row hashes differed, while hashes computed directly from the raw sources matched the manifest. This was an integrity-check failure, not proof that the dataset itself had changed.
+**Impact:**
 
-**Correction and validation:** The corrected loader uses source-value comparison with explicit numerical tolerances, alongside record IDs, row order and label checks (`src/split_data.py:make_splits`). Group isolation is also checked. The corrected evaluation and its tests completed in the earlier isolated run. The completion work separately verifies the official CSVs and training-only preprocessing for the two baselines; see `src/team_split.py`, `tests/test_baseline_official.py` and `experiment_results/soukaina_official_baselines.json`.
+The integrity verification incorrectly rejected the dataset and prevented the evaluation pipeline from running.
 
-**Scope:** This documents a real failure observed during AI-assisted project review. It does not claim that Soukaina personally discovered or executed the correction. The historical evaluator and the final two-file baseline protocol remain distinct.
+**Correction:**
+
+The corrected workflow uses numerical tolerance comparisons, record identification, label verification and group separation checks instead of relying exclusively on exact feature hashes.
+
+**Verification:**
+
+The repository records verification of the corrected evaluation workflow, including grouped cross-validation and preprocessing. The official training and testing datasets contain 16,018 and 3,982 records respectively, with zero identical complete input vectors shared between them.
+
+**Lesson learned:**
+
+AI-generated code must be reviewed and verified before accepting its results. Data integrity, preprocessing and evaluation protocols are essential for obtaining reliable machine learning results.
+
+**Related files:**
+
+- `src/evaluate.py`
+- `src/split_data.py`
+- `src/team_split.py`
+- `src/baseline_official.py`
+- `experiment_results/EVALUATION_RESULTS_SOUKAINA.md`
+ 
 
 ## 3. Anais KAMTCHOUANG NONO — Advanced Model Error
 
