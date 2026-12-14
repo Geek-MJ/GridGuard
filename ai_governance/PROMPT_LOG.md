@@ -8,7 +8,7 @@ We have organized the AI prompts used during the project by student. Each sectio
 
 **Original prompt (verbatim):**
 
-> Fix my thing and give ma reply for group
+> Fix my thing and give me reply for group
 
 **Context:** The request followed the team's review asking to retain one genuine prompt and distinguish the final 80/20 split from the historical 70/15/15 script.
 
