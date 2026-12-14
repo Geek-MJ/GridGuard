@@ -8,9 +8,9 @@ This document summarizes the four parts of the project and the corresponding not
 | Member | Project responsibility |
 | --- | --- |
 | Mahij Gosai | `01_data_preparation`: Data collection and verification, exploratory analysis, cleaning and splitting |
-| Soukaina BAHAMI | Data preprocessing, baseline models and model evaluation |
+| Soukaina BAHAMI | Preprocessing pipeline; DummyClassifier and Logistic Regression baselines; initial evaluation |
 | Anais KAMTCHOUANG NONO | Advanced models, hyperparameter tuning and feature analysis |
-| Yutong CAO | Evaluation, comparison of results, threshold analysis and interpretation |
+| Yutong CAO | Decision Tree baseline; grouped cross-validation; threshold analysis; final test evaluation; error analysis |
 
 ## 1. Mahij Gosai — 01_data_preparation
 
