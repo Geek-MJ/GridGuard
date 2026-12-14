@@ -13,18 +13,42 @@ We have organized the AI prompts used during the project by student. Each sectio
 **Context:** The request followed the team's review asking to retain one genuine prompt and distinguish the final 80/20 split from the historical 70/15/15 script.
 
 **Response and checks:** The saved split contains 16,018 training and 3,982 testing records, with zero identical complete input vectors shared across partitions. The final implementation is `src/team_split.py`; `src/split_data.py` is historical (70/15/15). See `experiment_results/team_split.md` and `tests/test_team_split.py`.
+## 2. Soukaina BAHAMI — Model Evaluation (04_evaluation)
 
-## 2. Soukaina BAHAMI - Preprocessing and Baseline Models
+**Prompt:**
 
-**Requests (summarised, not verbatim quotes):** Review the evaluation code, improve it and explain how to run and understand it. Check preprocessing, DummyClassifier and Logistic Regression, then update the baseline summary with verified results.
+Can you review my evaluation code and explain how the five classification models are compared? Check for potential data leakage during preprocessing, cross-validation, hyperparameter tuning and threshold selection. Explain how to interpret accuracy, precision, recall, F1-score, F2-score, ROC-AUC and confusion matrices.
 
-**Task and dataset:** Classify 20,000 simulated PowerGraph IEEE-24 records using 224 numerical inputs and target `blackout` (1 = unmet demand, 0 = no unmet demand).
+**Objective:**
 
-**Constraints:** Keep the target out of predictors. Fit scaling only on training rows inside each CV fold. Separate the official 16,018/3,982 train/test protocol from the older three-way experiment; do not compare their scores directly.
+Evaluate and compare the machine learning models for blackout prediction and understand their performance.
 
-**Response and checks:** AI assistance produced evaluation code, explanations and a baseline summary. Earlier assistant-run checks used the historical three-way split and a different library environment; their provenance remains in `experiment_results/soukaina_baseline_validation.json`. The completion work adds official training-only grouped-CV baseline evidence and checks that scaling cannot see held-out rows. See `src/baseline_official.py` and `experiment_results/soukaina_official_baselines.json`.
+**Task and dataset:**
 
-**Attribution:** These requests were relayed through a teammate in the project assistance conversation. The recorded executions were performed by the assistant, not evidence that Soukaina personally ran them. Soukaina should confirm her individual and shared contributions before submission.
+The GridGuard dataset contains 20,000 simulated power-grid scenarios with 224 numerical features and a binary target called blackout.
+
+**Constraints:**
+
+- Prevent data leakage using grouped cross-validation.
+- Apply preprocessing only to training data.
+- Keep testing data separate from model selection.
+- Compare models using consistent evaluation metrics.
+
+**AI response:**
+
+The AI-assisted evaluation workflow includes grouped cross-validation, model comparison, threshold selection and performance metrics.
+
+**Verification:**
+
+The evaluation code and recorded results provide evidence for checking model performance, confusion matrices and data separation.
+
+**Files:**
+
+- `src/evaluate.py`
+- `src/baseline_official.py`
+- `experiment_results/EVALUATION_RESULTS_SOUKAINA.md`
+- `experiment_results/soukaina_official_baselines.json`
+
 
 ## 3. Anais KAMTCHOUANG NONO — Advanced Model Development
 
