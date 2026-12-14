@@ -30,22 +30,34 @@ The final data split uses approximately 80% of the records for training and 20% 
 
 **Report section:** Dataset description, data quality, exploratory analysis, cleaning decisions and train/test splitting.
 
-## 2. Soukaina BAHAMI — Preprocessing and Model Evaluation
 
-Soukaina's assigned work covers the preprocessing pipeline, DummyClassifier and Logistic Regression baselines, initial metrics and confusion matrices.
+## 2. Soukaina BAHAMI — Model Evaluation (04_evaluation)
 
-The official baseline check uses the fixed 16,018-row training CSV with five grouped cross-validation folds. Logistic Regression fits StandardScaler inside each training fold. Both baselines now have complete OOF metrics and matrices recorded; the 3,982-row test CSV is checked for split integrity but is not used for baseline inference.
+My part of the GridGuard project focuses on the evaluation and comparison of machine learning models for blackout prediction.
 
-Implementation and verification were carried out with AI assistance through requests relayed by a teammate. The saved run records assistant execution, not personal execution by Soukaina. Soukaina should confirm the personal and shared contributions before submission. This section does not claim ownership of the advanced models or Yutong's final evaluation.
+My contributions include updating the grouped evaluation pipeline, restoring the evaluation code, updating its documentation and completing the baseline evaluation results using the official dataset.
 
-**Files linked to this work:**
-- [Official baseline command](../src/baseline_official.py), reusing `src/compare_official.py` and `src/team_split.py`.
-- [Recorded official OOF results](../experiment_results/soukaina_official_baselines.json).
-- [Baseline summary](../experiment_results/EVALUATION_RESULTS_SOUKAINA.md).
-- [Preprocessing and OOF checks](../tests/test_baseline_official.py).
-- [Historical validation evidence](../experiment_results/soukaina_baseline_validation.json), kept separate from the official results.
+The evaluation module covers five classification models: DummyClassifier, Logistic Regression, Decision Tree, Random Forest and Histogram Gradient Boosting.
 
-**Report section:** Training-only preprocessing, baseline comparison, initial metrics, confusion matrices and limitations. The historical evaluator and shared work remain in the repository; their results use different protocols.
+It includes data verification, grouped cross-validation, preprocessing, hyperparameter tuning, model comparison, threshold selection and error analysis.
+
+The official baseline results show that Logistic Regression achieved 97.45% accuracy, 92.07% recall and 93.58% F1-score in grouped cross-validation.
+
+**Personal contributions:**
+
+- Updated and restored the grouped evaluation pipeline.
+- Updated the evaluation documentation and baseline results.
+- Contributed to completing the official baseline evaluation records.
+- Updated the AI interaction log and error audit.
+- Used AI assistance for implementation and verification.
+
+**Files:**
+
+- `src/evaluate.py`
+- `src/baseline_official.py`
+- `src/README.md`
+- `experiment_results/EVALUATION_RESULTS_SOUKAINA.md`
+- `experiment_results/soukaina_official_baselines.json`
 
 ## 3. Anais KAMTCHOUANG NONO — Advanced Models
 
