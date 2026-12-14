@@ -2,7 +2,7 @@
 
 This file records errors we found while using AI assistance, how we corrected them and the files we checked afterwards. Each member has a section for an example from their own part of the project.
 
-## 1. Mahij — 01_data_preparation: Input Duplication Across Data Partitions
+## 1. Mahij Gosai — 01_data_preparation: Input Duplication Across Data Partitions
 
 **Initial problem:** The earlier approach used a conventional row-wise stratified train/test split. Stratification preserved the target-class distribution but did not keep identical input records together.
 
