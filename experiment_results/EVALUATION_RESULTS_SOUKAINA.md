@@ -1,48 +1,57 @@
-# Soukaina - Preprocessing and Baseline Results
+# Soukaina - Preprocessing and Official Baseline Results
 
-Checked on 26 November 2026. This note covers preprocessing, DummyClassifier, Logistic Regression and initial evaluation.
+Checked on 2026-12-14. This note covers preprocessing, DummyClassifier, Logistic Regression and initial metrics.
 
-## Setup
+## Official protocol
 
-- Data: 20,000 simulated PowerGraph IEEE-24 records, 224 numerical inputs and target `blackout`.
-- Current evaluator split: 13,944 training, 3,001 validation and 3,055 test records.
-- Identical 72-variable bus configurations stay in one partition.
-- These partitions differ from the team's existing 16,018/3,982 train/test CSVs. Scores from the two protocols should not be compared directly.
+- Dataset: 20,000 simulated PowerGraph IEEE-24 records, 224 numerical inputs and target `blackout`.
+- Fixed CSVs: **16,018 training** and **3,982 testing** records. Their integrity and absence of identical complete inputs across files were verified.
+- Metrics below use **five-fold grouped cross-validation on training only**, with shuffle and seed 42. Groups use all 224 inputs; the target is excluded.
+- Each training record receives one out-of-fold (OOF) prediction from a model fitted without its fold. No predictions are made on the test CSV in this baseline check.
 
-## Baselines
+## Preprocessing and models
 
-- DummyClassifier uses the training class proportions (`strategy="prior"`).
-- Logistic Regression uses `StandardScaler` inside its pipeline. Scaling is fitted only on training data, including within each CV fold.
-- Logistic Regression tests `C = 0.1, 1, 10` with five grouped CV folds on training data. Selection uses average precision.
+- DummyClassifier uses the training class proportions (`strategy="prior"`) and predicts the majority class.
+- Logistic Regression uses `StandardScaler` inside its pipeline. Each fold fits its own scaler on training rows only.
+- The official configuration is fixed: `C=1`, `max_iter=1000`, `random_state=42`. There is no hyperparameter or threshold search in this check.
+- Predictions use `predict()`, with the default logistic decision boundary corresponding to probability 0.50.
 
-## Validation results
+## Pooled training OOF results
 
-Both baselines were rerun on the current data. The table uses a fixed threshold of 0.50; these are validation scores, not final test scores.
+These are initial cross-validation metrics, **not final test scores**.
 
 | Model | Accuracy | Precision | Recall | F1 | ROC-AUC | Average precision |
 |---|---:|---:|---:|---:|---:|---:|
-| Dummy | 0.7971 | 0.0000 | 0.0000 | 0.0000 | 0.5000 | 0.2029 |
-| Logistic Regression | 0.9767 | 0.9514 | 0.9327 | 0.9420 | 0.9962 | 0.9864 |
+| Dummy majority | 0.7977 | 0.0000 | 0.0000 | 0.0000 | 0.5000 | 0.2023 |
+| Logistic regression | 0.9745 | 0.9515 | 0.9207 | 0.9358 | 0.9907 | 0.9757 |
 
-Confusion matrices use rows = actual class and columns = predicted class, in order `[0, 1]`.
+Confusion matrices use rows = actual class and columns = predicted class, ordered `[0, 1]`.
 
 | Model | True negatives | False positives | False negatives | True positives |
 |---|---:|---:|---:|---:|
-| Dummy | 2392 | 0 | 609 | 0 |
-| Logistic Regression | 2363 | 29 | 41 | 568 |
+| Dummy majority | 12778 | 0 | 3240 | 0 |
+| Logistic regression | 12626 | 152 | 257 | 2983 |
 
-At 0.50, Dummy predicts class 0 for every record. Its 79.71% accuracy comes from the majority class; it detects no positive cases. Logistic Regression detects 568 of the 609 validation positives, with 29 false alerts and 41 missed positives.
+Dummy gets 79.77% accuracy by predicting class 0 for every record, but detects no positives. Logistic Regression detects 2,983 of the 3,240 positive training records in OOF evaluation, with 152 false alerts and 257 missed positives.
 
-## Evidence and limits
+## Reproduction and evidence
 
-The verification completed both baseline searches, predictions, metric calculations and confusion-matrix generation. The final logistic scaler was checked against the 13,944 training rows.
+```bash
+python -m pip install -r requirements.txt
+python -m src.baseline_official
+python -m pytest -q tests/test_baseline_official.py
+```
 
-- Code: [`evaluate.py`](../src/evaluate.py), [`split_data.py`](../src/split_data.py).
-- Recorded results and environment: [`soukaina_baseline_validation.json`](soukaina_baseline_validation.json).
-- The verification used scikit-learn 1.4.2 and pandas 2.2.2; these differ from the pinned requirements, so this does not certify execution with those exact pinned versions.
-- This is an internal retrospective check on simulated data, not external or real-grid validation.
-- The wider evaluator compares five models. Its final selected-model results are separate from these baseline validation results.
+Code: [`baseline_official.py`](../src/baseline_official.py), reusing the official comparison and split verification. Complete metrics, matrices, per-fold results, file hashes, parameters and versions: [`soukaina_official_baselines.json`](soukaina_official_baselines.json).
 
-## Earlier experiment
+The synthetic tests check that the scaler sees training rows only, identical-input groups stay separate, and OOF predictions cover every training record once. They are integrity checks, not project performance results.
 
-The previous version of this note described a Random Forest experiment using a different split. Those historical outputs remain in [`evaluation_anais/`](evaluation_anais/). They are not results of the current baseline check.
+Run environment: Python 3.12.16, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0, SciPy 1.17.0. These package versions match the pinned project requirements.
+
+This run was performed by the assistant as part of the shared verification. It is not evidence that Soukaina personally executed these commands.
+
+## Historical results and limits
+
+The earlier [`soukaina_baseline_validation.json`](soukaina_baseline_validation.json) records validation results on a separate **13,944 / 3,001 / 3,055** grouped-bus split. It remains historical evidence and should not be directly compared with this official OOF table. The older Random Forest experiment remains in [`evaluation_anais/`](evaluation_anais/).
+
+The data are simulated and the workflow is retrospective. Grouping identical complete inputs does not guarantee independence of related bus configurations. These metrics do not establish external or operational-grid performance.

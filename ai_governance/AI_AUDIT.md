@@ -16,16 +16,15 @@ This file records errors we found while using AI assistance, how we corrected th
 
 **Limitations:** Different records may still describe related simulation conditions. The source documents also do not fully establish when every feature is measured.
 
-## 2. Soukaina BAHAMI — Baseline / Preprocessing Error
+## 2. Soukaina BAHAMI - Fragile Input Integrity Check
 
-**Original AI-output flaw:**  
-[Add the AI error identified in this part of the project.]
+**Original workflow flaw:** The earlier AI-assisted evaluation checked processed CSV features against source-manifest pandas hashes using exact equality. After CSV serialization/parsing, numerically equivalent inputs could have different hashes, blocking the baselines before training.
 
-**How it was detected and why it matters:**  
-[Explain how the error was found and why it matters.]
+**Detection and impact:** An assistant-run check of the earlier evaluator raised `ValueError: Feature hashes do not match the manifest.` All 20,000 processed-row hashes differed, while hashes computed directly from the raw sources matched the manifest. This was an integrity-check failure, not proof that the dataset itself had changed.
 
-**Correction and validation:**  
-[Describe the correction and link to the code, output or test used to check it.]
+**Correction and validation:** The corrected loader uses source-value comparison with explicit numerical tolerances, alongside record IDs, row order and label checks (`src/split_data.py:make_splits`). Group isolation is also checked. The corrected evaluation and its tests completed in the earlier isolated run. The completion work separately verifies the official CSVs and training-only preprocessing for the two baselines; see `src/team_split.py`, `tests/test_baseline_official.py` and `experiment_results/soukaina_official_baselines.json`.
+
+**Scope:** This documents a real failure observed during AI-assisted project review. It does not claim that Soukaina personally discovered or executed the correction. The historical evaluator and the final two-file baseline protocol remain distinct.
 
 ## 3. Anais KAMTCHOUANG NONO — Advanced Model Error
 
