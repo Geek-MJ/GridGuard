@@ -15,9 +15,11 @@ We have organized the AI prompts used during the project by student. Each sectio
 **Response and checks:** The saved split contains 16,018 training and 3,982 testing records, with zero identical complete input vectors shared across partitions. The final implementation is `src/team_split.py`; `src/split_data.py` is historical (70/15/15). See `experiment_results/team_split.md` and `tests/test_team_split.py`.
 ## 2. Soukaina BAHAMI — Model Evaluation (04_evaluation)
 
-**Prompt:**
+**Prompt summary (not a verbatim transcript):**
 
 Can you review my evaluation code and explain how the five classification models are compared? Check for potential data leakage during preprocessing, cross-validation, hyperparameter tuning and threshold selection. Explain how to interpret accuracy, precision, recall, F1-score, F2-score, ROC-AUC and confusion matrices.
+
+**Interaction context:** The review and implementation requests were relayed through a teammate in a shared assistant session. This entry summarizes those requests; it is not presented as Soukaina's verbatim prompt.
 
 **Objective:**
 
@@ -36,16 +38,17 @@ The GridGuard dataset contains 20,000 simulated power-grid scenarios with 224 nu
 
 **AI response:**
 
-The AI-assisted evaluation workflow includes grouped cross-validation, model comparison, threshold selection and performance metrics.
+The AI-assisted work restored and documented the historical five-model evaluator and completed a separate official two-baseline check. The historical evaluator tunes models and a threshold using training/validation data. The official baseline check uses fixed parameters and training-only OOF predictions, with no threshold search or test predictions.
 
 **Verification:**
 
-The evaluation code and recorded results provide evidence for checking model performance, confusion matrices and data separation.
+The official JSON records five-fold grouped OOF metrics on 16,018 training rows. On 15 December 2026, the assistant also reran all 12 code cells of `04_evaluation.ipynb`: its historical 13,944 / 3,001 / 3,055 split, selected boosting model, threshold 0.31959194 and test F1 0.9711 matched the saved outputs. The repository suite passed 40 tests. These checks are assistant-run verification, not a claim that Soukaina personally executed them. The two evaluation protocols and their scores must remain separate.
 
 **Files:**
 
 - `src/evaluate.py`
 - `src/baseline_official.py`
+- `notebooks/04_evaluation.ipynb`
 - `experiment_results/EVALUATION_RESULTS_SOUKAINA.md`
 - `experiment_results/soukaina_official_baselines.json`
 
