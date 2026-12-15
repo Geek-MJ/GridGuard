@@ -1,6 +1,6 @@
 # Soukaina - Preprocessing and Official Baseline Results
 
-Checked on 2026-12-14. This note covers preprocessing, DummyClassifier, Logistic Regression and initial metrics.
+Official baselines checked on 2026-12-14; the separate historical notebook was rerun on 2026-12-15. This note covers preprocessing, DummyClassifier, Logistic Regression and initial metrics.
 
 ## Official protocol
 
@@ -53,5 +53,9 @@ This run was performed by the assistant as part of the shared verification. It i
 ## Historical results and limits
 
 The earlier [`soukaina_baseline_validation.json`](soukaina_baseline_validation.json) records validation results on a separate **13,944 / 3,001 / 3,055** grouped-bus split. It remains historical evidence and should not be directly compared with this official OOF table. The older Random Forest experiment remains in [`evaluation_anais/`](evaluation_anais/).
+
+The executed [`04_evaluation.ipynb`](../notebooks/04_evaluation.ipynb) uses this historical split through `src/evaluate.py`, not the official CSV split. It tunes five models on training CV, selects by validation average precision and chooses a threshold by validation F2. An assistant-run check on 2026-12-15 completed all 12 code cells and reproduced the saved selected Histogram Gradient Boosting result: threshold **0.31959194**, test F1 **0.9711**, **12 false positives** and **22 false negatives** on **3,055** test records. These are historical test results, not the official baseline OOF metrics above.
+
+Open the notebook from within the repository and run all cells. For the equivalent script, run `python -m src.evaluate --jobs 2` from the repository root. The notebook leaves `PUBLISH_LATEST=False` by default, keeping each new run's artifacts separate from the latest report mirrors.
 
 The data are simulated and the workflow is retrospective. Grouping identical complete inputs does not guarantee independence of related bus configurations. These metrics do not establish external or operational-grid performance.

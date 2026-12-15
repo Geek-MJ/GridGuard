@@ -31,7 +31,10 @@ The corrected workflow uses numerical tolerance comparisons, record identificati
 
 **Verification:**
 
-The repository records verification of the corrected evaluation workflow, including grouped cross-validation and preprocessing. The official training and testing datasets contain 16,018 and 3,982 records respectively, with zero identical complete input vectors shared between them.
+- **Historical evaluator:** this correction is in `src/split_data.py`, used by `src/evaluate.py` and `notebooks/04_evaluation.ipynb`. Its grouped-bus partitions contain 13,944 training, 3,001 validation and 3,055 test records. On 15 December 2026, an assistant-run execution completed all 12 notebook code cells and reproduced the saved test confusion matrix `[[2449, 12], [22, 572]]` and F1 of 0.9711.
+- **Separate official baseline check:** `src/baseline_official.py` uses training-only grouped CV on the official 16,018 / 3,982 split. Its saved JSON records zero complete-input overlap between files, fixed model parameters and no threshold tuning or test predictions. Those results do not come from the historical evaluator.
+
+The full repository suite passed 40 tests during the same review. These are assistant verification results, not evidence of personal student execution or independent real-grid validation.
 
 **Lesson learned:**
 
@@ -43,6 +46,7 @@ AI-generated code must be reviewed and verified before accepting its results. Da
 - `src/split_data.py`
 - `src/team_split.py`
 - `src/baseline_official.py`
+- `notebooks/04_evaluation.ipynb`
 - `experiment_results/EVALUATION_RESULTS_SOUKAINA.md`
  
 

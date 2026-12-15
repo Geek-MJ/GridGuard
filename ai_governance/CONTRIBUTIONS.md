@@ -8,7 +8,7 @@ This document summarizes the four parts of the project and the corresponding not
 | Member | Project responsibility |
 | --- | --- |
 | Mahij Gosai | `01_data_preparation`: Data collection and verification, exploratory analysis, cleaning and splitting |
-| Soukaina BAHAMI | Preprocessing pipeline; DummyClassifier and Logistic Regression baselines; initial evaluation |
+| Soukaina BAHAMI | Preprocessing; DummyClassifier and Logistic Regression baselines; initial metrics; separate five-model evaluation |
 | Anais KAMTCHOUANG NONO | Advanced models, hyperparameter tuning and feature analysis |
 | Yutong CAO | Decision Tree baseline; grouped cross-validation; threshold analysis; final test evaluation; error analysis |
 
@@ -31,33 +31,23 @@ The final data split uses approximately 80% of the records for training and 20% 
 **Report section:** Dataset description, data quality, exploratory analysis, cleaning decisions and train/test splitting.
 
 
-## 2. Soukaina BAHAMI — Model Evaluation (04_evaluation)
+## 2. Soukaina BAHAMI — Baselines and Separate Evaluation
 
-My part of the GridGuard project focuses on the evaluation and comparison of machine learning models for blackout prediction.
+The assigned part covers preprocessing, DummyClassifier and Logistic Regression baselines, initial metrics and confusion matrices. Two separate workflows support this part:
 
-My contributions include updating the grouped evaluation pipeline, restoring the evaluation code, updating its documentation and completing the baseline evaluation results using the official dataset.
+- **Official baselines:** `src/baseline_official.py` uses five-fold grouped CV on the 16,018 official training records. Scaling is fitted inside each Logistic Regression fold. Parameters are fixed, with no hyperparameter or threshold search and no test predictions. The pooled OOF Logistic Regression results are 97.45% accuracy, 92.07% recall and 93.58% F1.
+- **Historical five-model evaluation:** `notebooks/04_evaluation.ipynb` uses `src/evaluate.py` on a separate 13,944 / 3,001 / 3,055 grouped-bus split. It tunes five models using training-only CV, selects the model by validation average precision and the threshold by validation F2, then evaluates the frozen selection on its historical test partition. These scores are not the official baseline scores.
 
-The evaluation module covers five classification models: DummyClassifier, Logistic Regression, Decision Tree, Random Forest and Histogram Gradient Boosting.
-
-It includes data verification, grouped cross-validation, preprocessing, hyperparameter tuning, model comparison, threshold selection and error analysis.
-
-The official baseline results show that Logistic Regression achieved 97.45% accuracy, 92.07% recall and 93.58% F1-score in grouped cross-validation.
-
-**Personal contributions:**
-
-- Updated and restored the grouped evaluation pipeline.
-- Updated the evaluation documentation and baseline results.
-- Contributed to completing the official baseline evaluation records.
-- Updated the AI interaction log and error audit.
-- Used AI assistance for implementation and verification.
+**Work recorded for this part:** evaluation restoration and documentation, official baseline evidence, the executed evaluation notebook, and the AI interaction/error records. Implementation and verification used AI assistance through a teammate. The official baseline JSON identifies its run as assistant-run; the notebook was also independently rerun by the assistant on 15 December 2026. These checks do not establish personal execution by a student. Individual and shared work remain subject to the team's confirmation.
 
 **Files:**
 
-- `src/evaluate.py`
-- `src/baseline_official.py`
-- `src/README.md`
+- `src/baseline_official.py`, `tests/test_baseline_official.py`
 - `experiment_results/EVALUATION_RESULTS_SOUKAINA.md`
 - `experiment_results/soukaina_official_baselines.json`
+- `notebooks/04_evaluation.ipynb`, `src/evaluate.py`, `src/README.md`
+
+**Report section:** Preprocessing and official baseline metrics; historical evaluation results are labelled separately.
 
 ## 3. Anais KAMTCHOUANG NONO — Advanced Models
 
